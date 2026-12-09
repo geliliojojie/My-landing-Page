@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jojie Gelilio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+    body {
+      margin: 0;
+      background: #fff4e0;
+      color: #141414;
+      font-family: Poppins, Verdana, sans-serif;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Full-width navigation bar: logo left, links right */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: white;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 76px;
+    }
+
+    .logo {
+      color: #141414;
+      font-size: 28px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .logo span { color: #eba84e; }
+
+    nav { display: flex; gap: 32px; }
+
+    nav a {
+      color: #141414;
+      font-size: 16px;
+      text-decoration: none;
+    }
+
+    nav a:hover { color: #c9862a; }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #c9862a;
+      outline-offset: 3px;
+    }
+
+    /* Full-width slideshow hero */
+    .hero {
+      position: relative;
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #2b2b2b;
+    }
+
+    .slides { position: absolute; inset: 0; }
+
+    .mySlides {
+      display: none;
+      position: absolute;
+      inset: 0;
+    }
+
+    .mySlides img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slides::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      column-gap: 40px;
+      padding-top: 64px;
+      padding-bottom: 80px;
+      width: 100%;
+    }
+
+    .intro { max-width: 620px; }
+
+    .intro h2 {
+      margin: 0;
+      color: white;
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .intro h1 {
+      margin: 4px 0 0;
+      color: white;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .intro .role {
+      margin: 6px 0 20px;
+      color: #eba84e;
+      font-size: 32px;
+      font-weight: 600;
+    }
+
+    .intro p {
+      margin: 0 0 28px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border: 2px solid #eba84e;
+      border-radius: 6px;
+      background: #eba84e;
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn:hover { background: #c9862a; border-color: #c9862a; }
+
+    .btn.outline { background: transparent; }
+    .btn.outline:hover { background: #eba84e; border-color: #eba84e; }
+
+    .photo { width: 240px; height: 240px; }
+
+    .photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 50%;
+      background: #d9d9d9;
+    }
+
+    /* Arrows at the edges, dots centered at the bottom */
+    .prev, .next {
+      position: absolute;
+      top: 50%;
+      z-index: 3;
+      padding: 12px 14px;
+      border: none;
+      background: transparent;
+      color: white;
+      font-size: 26px;
+      cursor: pointer;
+      transform: translateY(-50%);
+    }
+
+    .prev { left: 8px; }
+    .next { right: 8px; }
+    .prev:hover, .next:hover { color: #eba84e; }
+
+    .dots {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      z-index: 3;
+      display: flex;
+      gap: 10px;
+      transform: translateX(-50%);
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: white;
+      cursor: pointer;
+    }
+
+    .dot.active, .dot:hover { background: #eba84e; }
+
+    /* Sections with centered headings */
+    section.block { padding: 80px 0; }
+
+    .block h3.title {
+      margin: 0 0 48px;
+      text-align: center;
+      font-size: 40px;
+      font-weight: 700;
+    }
+
+    #skills { background: white; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .skill-card {
+      padding: 28px 24px;
+      border-top: 4px solid #eba84e;
+      border-radius: 10px;
+      background: #fff4e0;
+    }
+
+    .skill-card h4 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .skill-card p {
+      margin: 0;
+      color: #4a4a4a;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .skill-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .skill-head h4 { margin: 0; flex: 1; }
+
+    .skill-logo { width: 36px; height: 36px; flex-shrink: 0; }
+
+    .skill-percent {
+      color: #c9862a;
+      font-size: 15px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .bar {
+      height: 10px;
+      margin-top: 18px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      width: 0;
+      height: 100%;
+      border-radius: 999px;
+      background: #eba84e;
+      transition: width 0.8s ease;
+    }
+
+    .skill-card:hover .bar-fill,
+    .skill-card:focus .bar-fill { width: var(--level); }
+
+    .skill-card:hover .skill-percent,
+    .skill-card:focus .skill-percent { opacity: 1; }
+
+    /* Touch screens have no hover, so show the bars all the time */
+    @media (hover: none) {
+      .bar-fill { width: var(--level); }
+      .skill-percent { opacity: 1; }
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      column-gap: 56px;
+      align-items: center;
+    }
+
+    .about-grid img {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      justify-self: center;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 50%;
+      background: #d9d9d9;
+    }
+
+    .about-text h4 {
+      margin: 0 0 16px;
+      font-size: 30px;
+      font-weight: 600;
+    }
+
+    .about-text p {
+      margin: 0 0 16px;
+      color: #4a4a4a;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .contact-list {
+      margin: 0 0 24px;
+      padding: 0;
+      list-style: none;
+      color: #4a4a4a;
+      font-size: 17px;
+    }
+
+    .contact-list li { margin: 8px 0; }
+
+    footer {
+      padding: 24px;
+      background: #141414;
+      color: rgba(255, 255, 255, 0.8);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* Tablets and phones */
+    @media (max-width: 820px) {
+      html { scroll-padding-top: 64px; }
+
+      .container { padding: 0 20px; }
+
+      header .container { min-height: 64px; }
+      .logo { font-size: 22px; }
+      nav { gap: 18px; }
+      nav a { font-size: 14px; }
+
+      .hero { min-height: 0; }
+
+      .hero .container {
+        grid-template-columns: 1fr;
+        row-gap: 32px;
+        padding-top: 48px;
+        padding-bottom: 72px;
+      }
+
+      .intro h1 { font-size: 40px; }
+      .intro h2 { font-size: 22px; }
+      .intro .role { font-size: 24px; }
+      .intro p { font-size: 16px; }
+
+      .photo {
+        width: min(180px, 55%);
+        height: auto;
+        aspect-ratio: 1 / 1;
+        justify-self: center;
+      }
+
+      .photo img { border-radius: 50%; }
+
+      .prev, .next { display: none; }
+
+      section.block { padding: 56px 0; }
+      .block h3.title { font-size: 32px; margin-bottom: 32px; }
+
+      .skills-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; row-gap: 28px; }
+      .about-grid img { max-width: 240px; }
+      .about-text h4 { font-size: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+      .bar-fill, .skill-percent { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header id="home">
+    <div class="container">
+      <a class="logo" href="#home">Jojie<span>.</span></a>
+
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="slides">
+        <div class="mySlides"><img src="Continuous-Learning-1024x576.webp" alt="Continuous learning background"></div>
+        <div class="mySlides"><img src="Data_Analysis-1024x576.jpg" alt="Data analysis background"></div>
+        <div class="mySlides"><img src="Future-Of-Web-Development-1-scaled.webp" alt="Future of web development background"></div>
+      </div>
+
+      <div class="container">
+        <div class="intro">
+          <h2>Hello, I'm</h2>
+          <h1>Jojie Gelilio</h1>
+          <div class="role">Web Design Student</div>
+          <p>Welcome to my personal portfolio! I am a student who loves learning how to build clean, simple and useful websites.</p>
+          <div class="buttons">
+            <a class="btn" href="#about">Hire Me</a>
+            <a class="btn outline" href="#about">About Me</a>
+          </div>
+        </div>
+
+        <div class="photo">
+          <img src="Confident Winking Graduation Portrait.png" alt="Portrait of Jojie Gelilio">
+        </div>
+      </div>
+
+      <button class="prev" onclick="changeSlide(-1)" aria-label="Previous slide">&#10094;</button>
+      <button class="next" onclick="changeSlide(1)" aria-label="Next slide">&#10095;</button>
+
+      <div class="dots">
+        <button class="dot" onclick="showSlide(0); startSlideshow()" aria-label="Go to slide 1"></button>
+        <button class="dot" onclick="showSlide(1); startSlideshow()" aria-label="Go to slide 2"></button>
+        <button class="dot" onclick="showSlide(2); startSlideshow()" aria-label="Go to slide 3"></button>
+      </div>
+    </section>
+
+    <section class="block" id="skills">
+      <div class="container">
+        <h3 class="title">Skills</h3>
+        <div class="skills-grid">
+          <div class="skill-card" tabindex="0" style="--level: 45%">
+            <div class="skill-head">
+              <svg class="skill-logo" viewBox="0 0 32 32" role="img" aria-label="HTML logo">
+                <path d="M4 3h24l-2.2 24.5L16 30.5 6.2 27.5z" fill="#e44d26"/>
+                <path d="M16 5.5v22.9l7.9-2.4 1.9-20.5z" fill="#f16529"/>
+                <path d="M10 10h12l-.3 3H13.2l.3 3h7.9l-.6 7-4.8 1.4-4.8-1.4-.3-3.6h3l.2 1.8 1.9.5 1.9-.5.2-2.4h-7.4z" fill="#fff"/>
+              </svg>
+              <h4>HTML</h4>
+              <span class="skill-percent">45%</span>
+            </div>
+            <p>Building the structure of a page with headings, links, images and forms.</p>
+            <div class="bar" aria-hidden="true"><div class="bar-fill"></div></div>
+          </div>
+
+          <div class="skill-card" tabindex="0" style="--level: 30%">
+            <div class="skill-head">
+              <svg class="skill-logo" viewBox="0 0 32 32" role="img" aria-label="CSS logo">
+                <path d="M4 3h24l-2.2 24.5L16 30.5 6.2 27.5z" fill="#1572b6"/>
+                <path d="M16 5.5v22.9l7.9-2.4 1.9-20.5z" fill="#33a9dc"/>
+                <path d="M22.5 10H10l.3 3h8.9l-.3 3h-8.4l.3 3h7.8l-.3 4-3.5 1.1-3.5-1.1-.2-2.6h-3l.4 5 6.3 2 6.3-2z" fill="#fff"/>
+              </svg>
+              <h4>CSS</h4>
+              <span class="skill-percent">30%</span>
+            </div>
+            <p>Styling layouts, colors and fonts so pages look good on phones and computers.</p>
+            <div class="bar" aria-hidden="true"><div class="bar-fill"></div></div>
+          </div>
+
+          <div class="skill-card" tabindex="0" style="--level: 19%">
+            <div class="skill-head">
+              <svg class="skill-logo" viewBox="0 0 32 32" role="img" aria-label="JavaScript logo">
+                <rect x="3" y="3" width="26" height="26" rx="2" fill="#f7df1e"/>
+                <text x="16" y="25" text-anchor="middle" font-family="Poppins, Verdana, sans-serif" font-size="14" font-weight="700" fill="#141414">JS</text>
+              </svg>
+              <h4>JavaScript</h4>
+              <span class="skill-percent">19%</span>
+            </div>
+            <p>Adding simple interactive features, like the slideshow on this page.</p>
+            <div class="bar" aria-hidden="true"><div class="bar-fill"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="about">
+      <div class="container">
+        <h3 class="title">About &amp; Contact</h3>
+        <div class="about-grid">
+          <img src="download.png" alt="Portrait of Jojie Gelilio">
+          <div class="about-text">
+            <h4>I'm Jojie Gelilio</h4>
+            <p>I recently finished junior high school and I am now exploring web design and front-end development. I enjoy turning ideas into pages that people can read and use easily.</p>
+            <p>I am continuously learning HTML, CSS and JavaScript to improve my skills and create better websites.</p>
+            <p>Want to work together or just say hi? Reach out.</p>
+            <ul class="contact-list">
+              <li>Email: your-email@example.com</li>
+              <li>Location: Iligan City, Philippines</li>
+            </ul>
+            <a class="btn" href="mailto:your-email@example.com">Email Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Jojie Gelilio</footer>
+
+  <script>
+    let slideIndex = 0;
+    let slideTimer;
+
+    function showSlide(number) {
+      const slides = document.getElementsByClassName("mySlides");
+      const dots = document.getElementsByClassName("dot");
+
+      if (number >= slides.length) {
+        slideIndex = 0;
+      } else if (number < 0) {
+        slideIndex = slides.length - 1;
+      } else {
+        slideIndex = number;
+      }
+
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+        dots[i].classList.remove("active");
+      }
+
+      slides[slideIndex].style.display = "block";
+      dots[slideIndex].classList.add("active");
+    }
+
+    function changeSlide(amount) {
+      showSlide(slideIndex + amount);
+      startSlideshow();
+    }
+
+    // Automatically move to the next slide every 4 seconds
+    function startSlideshow() {
+      clearInterval(slideTimer);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      slideTimer = setInterval(function () {
+        showSlide(slideIndex + 1);
+      }, 4000);
+    }
+
+    showSlide(slideIndex);
+    startSlideshow();
+  </script>
+</body>
+</html>
